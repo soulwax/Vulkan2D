@@ -153,7 +153,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a9724025064d391b843f9ae85be542818" id="r_a9724025064d391b843f9ae85be542818"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9724025064d391b843f9ae85be542818">vk2dTextureGetID</a> (VK2DTexture tex)</td></tr>
 <tr class="memdesc:a9724025064d391b843f9ae85be542818"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a unique ID for this texture.  <br /></td></tr>
 <tr class="memitem:a0ba8c615ffe2208f0efaab0b1eae29aa" id="r_a0ba8c615ffe2208f0efaab0b1eae29aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ba8c615ffe2208f0efaab0b1eae29aa">vk2dTextureFree</a> (VK2DTexture tex)</td></tr>
-<tr class="memdesc:a0ba8c615ffe2208f0efaab0b1eae29aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a texture from memory.  <br /></td></tr>
+<tr class="memdesc:a0ba8c615ffe2208f0efaab0b1eae29aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases a texture; GPU resources and its descriptor slot retire after the last recorded frame.  <br /></td></tr>
 <tr class="memitem:abe65f7c5a6e622e607babfde82ad6f20" id="r_abe65f7c5a6e622e607babfde82ad6f20"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe65f7c5a6e622e607babfde82ad6f20">vk2dTextureCopyPixels</a> (VK2DTexture tex, void *outPixels)</td></tr>
 <tr class="memdesc:abe65f7c5a6e622e607babfde82ad6f20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a texture's pixels back from the GPU.  <br /></td></tr>
 </table>
@@ -240,7 +240,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Frees a texture from memory. </p>
+<p>Releases a texture; GPU resources and its descriptor slot retire after the last recorded frame. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">tex</td><td>Texture to free </td></tr>
@@ -468,8 +468,8 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Returns true if the pixels were uploaded </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Same rules as vk2dImageUpdate: main thread only, waits for the device queue to go idle, and the new pixels apply to every draw of the frame being recorded. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns true if the pixels were queued </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Same rules as vk2dImageUpdate: main thread only, uploads are queued before rendering, and the new pixels apply to every draw of the frame being recorded. </dd></dl>
 
 </div>
 </div>
@@ -524,7 +524,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Returns true if the pixels were uploaded, false if the texture is a render target or the rectangle does not fit inside it </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns true if the pixels were queued, false if the texture is a render target or the rectangle does not fit inside it </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Same rules as vk2dImageUpdate. </dd></dl>
 
 </div>

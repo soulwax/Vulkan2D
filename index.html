@@ -184,8 +184,20 @@ Roadmap</h2>
 <li>Texture readback</li>
 <li>Stability improvements</li>
 <li>Remove or improve 3D</li>
-<li>API lock </li>
+<li>API lock</li>
 </ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+Renderer resource management and diagnostics</h2>
+<p>Texture loads and pixel updates share persistently mapped staging batches. Batches are submitted before frame rendering, without waiting for the graphics queue to become idle. <span class="tt"><a class="el" href="Renderer_8h.html#ad315ba5589fb95590e131ffe6ce890ed" title="Waits until current GPU tasks are done before moving on.">vk2dRendererWait()</a></span> and texture readback flush pending uploads and wait for completion. Pixel updates affect every draw of the frame being recorded. Call these APIs on the renderer thread.</p>
+<p>Freeing textures, images, buffers or pipelines invalidates the application handle immediately. Their Vulkan objects retire after the last recorded frame finishes; texture descriptor slots stay occupied until then. Present the final recorded frame before waiting if its retired resources need to be reclaimed. Renderer shutdown also drains retired resources.</p>
+<p>Sprite compute output uses GPU-only pages. Upload pages remain mapped and descriptor sets are reused after their frame fence completes. <span class="tt"><a class="el" href="Renderer_8h.html#abffd57f58d734542f2580595beeb532f">vk2dRendererGetStats()</a></span> exposes cumulative texture-upload bytes/submissions, descriptor-buffer transfer bytes and descriptor allocations, plus the latest frame-fence wait and descriptor-copy, compute and graphics GPU times. The GPU pass measurements can overlap and should not be added to estimate total frame time.</p>
+<p>Compiled pipelines are cached in SDL's application preference directory, keyed by GPU and driver, with Vulkan cache-header and UUID checks. Missing, incompatible or truncated caches fall back to fresh compilation. Cache persistence is optional.</p>
+<p>The renderer integration test requires a Vulkan-capable graphical session. It checks pixel readback, updates, texture capacity, descriptor reuse, transfer volume, resource retirement, MSAA, resizing/minimizing and pipeline-cache reopening:</p>
+<div class="fragment"><div class="line">cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug \</div>
+<div class="line">  -DVK2D_DISABLE_SHADERS=ON -DVK2D_BUILD_TESTS=ON</div>
+<div class="line">cmake --build build-debug --parallel</div>
+<div class="line">ctest --test-dir build-debug --output-on-failure</div>
+</div><!-- fragment --><p>To use an installed SDL3 instead of building the bundled copy, add <span class="tt">-DVK2D_BUILD_SDL=OFF</span>. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
