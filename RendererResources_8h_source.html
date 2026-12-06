@@ -104,18 +104,19 @@ $(function(){initNavTree('RendererResources_8h_source.html','',''); });
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">// Internal, main-thread resource management. Destruction follows the last</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// recorded frame.</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keywordtype">void</span> _vk2dRendererRetire(<span class="keywordtype">void</span> *resource, <span class="keywordtype">void</span> (*destroy)(<span class="keywordtype">void</span> *));</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keywordtype">void</span> _vk2dRendererCollectRetired(<span class="keywordtype">bool</span> force);</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keywordtype">bool</span> _vk2dRendererUploadImage(VK2DImage image, <span class="keyword">const</span> <span class="keywordtype">void</span> *pixels, uint32_t x, uint32_t y,</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>                              uint32_t width, uint32_t height, <span class="keywordtype">bool</span> initial);</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keywordtype">bool</span> _vk2dRendererFlushUploads(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">void</span> _vk2dRendererDestroyUploads(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keywordtype">void</span> _vk2dRendererCreatePipelineCache(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keywordtype">void</span> _vk2dRendererDestroyPipelineCache(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keywordtype">void</span> vk2dIRendererRetire(<span class="keywordtype">void</span> *resource, <span class="keywordtype">void</span> (*destroy)(<span class="keywordtype">void</span> *));</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keywordtype">void</span> vk2dIRendererCollectRetired(<span class="keywordtype">bool</span> force);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keywordtype">bool</span> vk2dIRendererUploadImage(VK2DImage image, <span class="keyword">const</span> <span class="keywordtype">void</span> *pixels, uint32_t x,</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>                              uint32_t y, uint32_t width, uint32_t height,</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>                              <span class="keywordtype">bool</span> initial);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">bool</span> vk2dIRendererFlushUploads(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keywordtype">void</span> vk2dIRendererDestroyUploads(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keywordtype">void</span> vk2dIRendererCreatePipelineCache(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keywordtype">void</span> vk2dIRendererDestroyPipelineCache(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aStructs_8h_html"><div class="ttname"><a href="Structs_8h.html">Structs.h</a></div><div class="ttdoc">Forward declares struct typedefs.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
